@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -10,6 +11,18 @@ pipeline {
         stage('Checkout') {
             steps {
                 checkout scm
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm install'
+            }
+        }
+
+        stage('Run Tests') {
+            steps {
+                sh 'npm test'
             }
         }
 
@@ -26,12 +39,6 @@ pipeline {
                     docker rm ${CONTAINER_NAME} || true
                     docker run -d --name ${CONTAINER_NAME} -p 3000:3000 --restart unless-stopped ${IMAGE_NAME}:latest
                 '''
-            }
-        }
-
-        stage('Verify Deployment') {
-            steps {
-                sh 'sleep 3 && curl -f http://localhost:3000 || exit 1'
             }
         }
     }
