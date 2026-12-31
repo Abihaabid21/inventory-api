@@ -4,7 +4,7 @@ const { calculateRemainingStock } = require('../server');
 
 test('Valid stock calculation: returns remaining stock when inputs are valid', () => {
   const result = calculateRemainingStock(100, 35);
-  assert.deepEqual(result, { remainingStock: 999 });
+  assert.deepEqual(result, { remainingStock: 65 });
 });
 
 test('Invalid stock calculation: returns error when sold exceeds quantity', () => {
